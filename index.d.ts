@@ -1,5 +1,12 @@
 declare interface Buffer extends ArrayBuffer { }
 
+export interface ExcelJSReadableStream<T = Uint8Array> {
+        getReader(): {
+                read(): Promise<{ done: boolean; value?: T }>;
+                releaseLock(): void;
+        };
+}
+
 export declare enum RelationshipType {
 	None = 0,
 	OfficeDocument = 1,
@@ -1489,10 +1496,15 @@ export interface Xlsx {
 	 */
 	load(buffer: Buffer, options?: Partial<XlsxReadOptions>): Promise<Workbook>;
 
-	/**
-	 * write to a buffer
-	 */
-	writeBuffer(options?: Partial<XlsxWriteOptions>): Promise<Buffer>;
+        /**
+         * write to a buffer
+         */
+        writeBuffer(options?: Partial<XlsxWriteOptions>): Promise<Buffer>;
+
+        /**
+         * write to a WHATWG ReadableStream for low-memory browser scenarios
+         */
+        writeReadableStream(options?: Partial<XlsxWriteOptions>): Promise<ExcelJSReadableStream<Uint8Array>>;
 
 	/**
 	 * write to a file
